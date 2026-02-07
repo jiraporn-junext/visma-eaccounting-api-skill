@@ -1,0 +1,103 @@
+{
+  "evals": [
+    {
+      "name": "Create and send invoice",
+      "prompt": "I need to create an invoice for customer ID 'abc-123' with the following items:\n- Web design services: 5 hours at $150/hour\n- Hosting setup: 1 unit at $500\n\nThe due date should be 30 days from today. Please show me how to create this invoice and send it via email to customer@example.com using the Visma eAccounting API.",
+      "expectations": [
+        "Shows how to create invoice draft with correct structure",
+        "Includes InvoiceRows with descriptions, quantities, and prices",
+        "Demonstrates converting draft to invoice",
+        "Shows how to send via email with SendType parameter",
+        "Uses proper authentication with Bearer token",
+        "Includes error handling"
+      ]
+    },
+    {
+      "name": "Upload receipt and create supplier invoice",
+      "prompt": "I have a receipt image (receipt.jpg) from a supplier for office supplies totaling $250 including VAT. How do I upload this receipt and create a supplier invoice in Visma eAccounting API?",
+      "expectations": [
+        "Demonstrates file upload using /files endpoint with FormData",
+        "Shows how to create supplier invoice",
+        "Demonstrates attaching the receipt using /purchasedocumentattachments",
+        "Includes proper handling of file buffer and mime type",
+        "Shows the complete workflow from upload to attachment",
+        "Mentions FileId linking between upload and attachment"
+      ]
+    },
+    {
+      "name": "OAuth authentication setup",
+      "prompt": "I'm building a Node.js application that needs to integrate with Visma eAccounting. How do I set up OAuth 2.0 authentication? I need to be able to create invoices and manage customers.",
+      "expectations": [
+        "Explains authorization URL construction with correct parameters",
+        "Specifies required scopes (ea:api, ea:sales, offline_access)",
+        "Shows token exchange endpoint and method",
+        "Demonstrates refresh token implementation",
+        "Includes secure token storage recommendations",
+        "Mentions client_id and client_secret usage",
+        "Explains that access tokens expire in 1 hour"
+      ]
+    },
+    {
+      "name": "Customer management",
+      "prompt": "Show me how to create a new customer in Visma eAccounting with company name 'Tech Solutions AB', organization number '556789-1234', email 'info@techsolutions.se', and address in Stockholm.",
+      "expectations": [
+        "Uses POST /customers endpoint",
+        "Includes all provided fields in request body",
+        "Shows proper structure with Name, CorporateIdentityNumber, Email",
+        "Includes address fields (InvoiceAddress1, InvoiceCity, InvoicePostalCode)",
+        "Sets appropriate country code (SE for Sweden)",
+        "Shows IsActive: true",
+        "Includes proper authentication header"
+      ]
+    },
+    {
+      "name": "Handle API errors",
+      "prompt": "My Visma API calls are failing with 401 errors intermittently. How should I handle token expiration and other errors when making API requests?",
+      "expectations": [
+        "Explains 401 error means token expired",
+        "Shows how to refresh access token when 401 occurs",
+        "Implements retry logic for 401 errors",
+        "Mentions other common error codes (429, 400, 500)",
+        "Demonstrates exponential backoff for retries",
+        "Shows proper error handling structure with try-catch",
+        "Includes checking token expiration before requests"
+      ]
+    },
+    {
+      "name": "Credit invoice workflow",
+      "prompt": "A customer wants a refund for 2 items from invoice #1234. How do I create a credit note in Visma eAccounting API?",
+      "expectations": [
+        "Uses POST /customerinvoices/credit endpoint",
+        "Shows CreditRows structure with RowId and CreditedAmount",
+        "References original invoice ID",
+        "Explains this creates a credit note (not void)",
+        "Includes proper authentication",
+        "Mentions alternative: voiding entire invoice if needed"
+      ]
+    },
+    {
+      "name": "Search and filter customers",
+      "prompt": "How can I search for all active customers whose name contains 'AB' and get their email addresses using the Visma eAccounting API?",
+      "expectations": [
+        "Uses GET /customers endpoint with OData filter",
+        "Shows $filter parameter with contains() function",
+        "Demonstrates filtering by IsActive eq true",
+        "Shows how to combine filters (and/or)",
+        "Mentions response includes customer objects with Email field",
+        "May mention pagination with $top and $skip"
+      ]
+    },
+    {
+      "name": "Article/product creation",
+      "prompt": "I want to create a product called 'Premium Support Package' with article number 'SUP-001', sales price 999 SEK, and 25% VAT. Show me the API call.",
+      "expectations": [
+        "Uses POST /articles endpoint",
+        "Includes Number, Name, SalesPrice fields",
+        "Sets VatRate to 25",
+        "May include Description, SalesAccount, Unit",
+        "Sets IsActive: true",
+        "Shows proper JSON structure and authentication"
+      ]
+    }
+  ]
+}
